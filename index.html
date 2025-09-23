@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrick Cardoso - Curso Mestre da Guitarra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-ieA/g6QJ4QJ39dY9tM9W4jN0hR7q5v8V8hG34cQ2/A2b5u7+A8o9Lw8C8gQy/37p" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #14141f 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(9, 196, 171, 0.692);
+            animation: float 5s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-20px) translateX(20px);
+            }
+        }
+        
+        .neon-text {
+            color: #fff;
+            text-shadow: 
+                0 0 5px #00ffcc,
+                0 0 2px #00ffcc,
+                0 0 5px #00ffcc,
+                0 0 20px #00ffcc,
+                0 0 45px #eeeeee;
+            animation: pulsate 2s infinite alternate;
+        }
+        
+        @keyframes pulsate {
+            100% {
+                text-shadow: 
+                    0 0 1px #57ac9b18,
+                    0 0 1px #498d8083,
+                    0 0 1px #00ffcc,
+                    0 0 2px #4cb8a2,
+                    0 0 10px #207c6a,
+                    0 0 20px #0b3f35;
+            }
+            0% {
+                text-shadow: 
+                    0 0 2px #e0e2e2,
+                    0 0 5px #ffffff,
+                    0 0 10px #00ffcc,
+                    0 0 10px #00ffcc,
+                    0 0 20px #00ffcc;
+            }
+        }
+
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            animation: glitch-effect 3s infinite;
+            color: #ff00aa;
+            z-index: -1;
+        }
+        
+        .glitch-text::after {
+            animation: glitch-effect 2s infinite;
+            color: #00ccff;
+            z-index: -2;
+        }
+        
+        @keyframes glitch-effect {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-3px, 3px);
+            }
+            40% {
+                transform: translate(-3px, -3px);
+            }
+            60% {
+                transform: translate(3px, 3px);
+            }
+            80% {
+                transform: translate(3px, -3px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            animation: marquee 15s linear infinite;
+        }
+        .card-3d {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        
+        .card-3d:hover {
+            transform: perspective(1000px) rotateY(10deg) rotateX(5deg) translateZ(20px);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 204, 0.5),
+                0 0 40px rgba(204, 0, 255, 0.3),
+                0 0 60px rgba(0, 102, 255, 0.1);
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 0.15em solid #00ffcc;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00ffcc }
+        }
+        
+        .btn-fill {
+            background: linear-gradient(135deg, #00ffcc 0%, #cc00ff 100%);
+            background-size: 200% 200%;
+            background-position: left center;
+            transition: all 0.5s ease;
+        }
+        
+        .btn-fill:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animated-gradient {
+            background: linear-gradient(-45deg, #00ffcc, #cc00ff, #0066ff, #00ffcc);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 8s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+/*footer*/
+        footer {
+            background-color: #000000;
+            
+            padding: 3rem 0;
+            border-top: 2px solid var(--secondary-purple);
+            text-align: center;
+            color: #999;
+            font-size: 1.2rem;
+        }
+        footer .social-links a {
+            color: var(--accent-white);
+            font-size: 2.0rem;
+            margin: 0 0.8rem;
+            text-decoration: none;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+        footer .social-links a:hover {
+            color: var(--primary-blue);
+            text-shadow: 0 0 10px var(--primary-with);
+        }
+        footer p {
+            margin-top: 1.5rem;
+        }
+        .animated-gradient-light {
+            background: linear-gradient(-45deg, #e0e0e0, #ffffff, #dcdcdc, #f0f0f0);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-light 8s ease infinite;
+        }
+
+        @keyframes gradient-light {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .accordion-item {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+
+        .accordion-content.active {
+            max-height: 500px; /* Valor maior que o conteúdo */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#00ffcc',
+                        'neon-teal': '#00ffcc',
+                        'neon-purple': '#cc00ff',
+                        'neon-blue': '#0066ff',
+                        'neon-pink': '#ff00aa',
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <div class="particles-container" id="particles"></div>
+
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-60 z-10"></div>
+        <div class="container mx-auto px-4 py-16 text-center relative z-20">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-orbitron font-bold mb-6 neon-text">
+                PATRICK <span class="glitch-text" data-text="CARDOSO">CARDOSO</span>
+                
+            </h1>
+            <h2 class="text-2xl md:text-3xl lg:text-4xl font-orbitron mb-8 animated-gradient typewriter">
+                Curso de Guitarra de Alta Performance</h2>
+            <p class="text-xl max-w-3xl mx-auto mb-10 text-gray-300">
+                Transforme sua técnica e eleve sua musicalidade com métodos exclusivos desenvolvidos por um dos maiores especialistas do Brasil
+            </p>
+
+            <button class="btn-fill text-gray-900 font-bold py-4 px-8 rounded-full text-xl font-orbitron">
+                Comece Sua Jornada
+            </button>
+      
+        </div>
+
+    </header>
+
+    <section class="py-20 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-orbitron text-center mb-16 animated-gradient">
+                Sobre <span class="neon-text">Mim</span>
+            </h2>
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="w-full lg:w-2/5 relative">
+                    <div class="card-3d rounded-2xl overflow-hidden">
+                        <img src="img/Imagem do WhatsApp de 2025-09-11 à(s) 22.15.56_91d41c84.jpg" 
+                             alt="Patrick Cardoso" 
+                             class="w-full h-auto rounded-2xl transform hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-neon-teal rounded-full opacity-5 float-animation"></div>
+                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-neon-purple rounded-full opacity-5 float-animation" style="animation-delay: 1s;"></div>
+                </div>
+                
+                <div class="w-full lg:w-3/5">
+                    <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-8 card-3d">
+                        <h3 class="text-3xl font-orbitron text-neon-teal mb-6">Patrick Armando Cardoso</h3>
+                        <p class="text-lg text-with-300 mb-4">
+                            Musicista 🎸 Professor de Guitarra 🏆 Premiado no "Melhores do Ano Ctba 2024/2025 💻 Prof @escola180bpm  Apoio: @solezstrings & @sandormusic.br Com mais de 15 anos de experiência no mundo da guitarra, sou reconhecido como um dos melhores instrutores do Brasil. Minha abordagem única combina técnica apurada com musicalidade, tornando o aprendizado acessível e prazeroso.
+                        </p>
+                        <p class="text-lg text-with-300 mb-4">
+                            Já participei de grandes festivais de música e colaborei com artistas renomados. Minha metodologia exclusiva já transformou a maneira de tocar de milhares de alunos em todo o país.
+                        </p>
+                        <p class="text-lg text-with-300">
+                            Além da carreira como educador musical, um estilo único que mistura influências do rock progressivo, jazz fusion e música brasileira.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!--texto automatico-->
+
+  <div class="overflow-hidden whitespace-nowrap bg-black-400 text-blue-200 p-1 text-base">
+    <div class="inline-block animate-marquee text-2xl font-bold">
+        <span>APOIOS: @solezstrings e @sandormusic.br e Premio Melhores do Ano 2024/2025 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    </div>
+</div>
+<!--Nossos Cursos-->
+    <section class="py-20 px-4 bg-gray-900 bg-opacity-50">
+        <!--kards1-->
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-orbitron text-center mb-4 animated-gradient">
+                Nossos <span class="neon-text">Cursos</span>
+            </h2>
+            <p class="text-xl text-center text-gray-400 mb-16 max-w-3xl mx-auto">
+                Domine as técnicas desde básicas medias e principalmente as avançadas com nossa metodologia exclusiva
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-6 card-3d group">
+                    <div class="mb-6 h-12 w-12 rounded-full bg-neon-teal bg-opacity-20 flex items-center justify-center">
+                        <span class="text-neon-teal text-xl font-bold">01</span>
+                    </div>
+                    <h3 class="text-2xl font-orbitron text-neon-teal mb-4">ESCALA MAIOR</h3>
+                    <p class="text-gray-400 mb-6">Domine a base da música ocidental e aprenda a utilizar a escala maior em contextos musicais variados.</p>
+                    <button class="btn-fill text-gray-900 font-bold py-2 px-6 rounded-full text-sm">
+                        Saiba Mais
+                    </button>
+                </div>
+                
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-6 card-3d group">
+                    <div class="mb-6 h-12 w-12 rounded-full bg-neon-purple bg-opacity-20 flex items-center justify-center">
+                        <span class="text-neon-purple text-xl font-bold">02</span>
+                    </div>
+                    <h3 class="text-2xl font-orbitron text-neon-purple mb-4">PENTATÔNICA</h3>
+                    <p class="text-gray-400 mb-6">A escala mais versátil do rock e blues, com aplicações práticas e exercícios para improvisação.</p>
+                    <button class="btn-fill text-gray-900 font-bold py-2 px-6 rounded-full text-sm">
+                        Saiba Mais
+                    </button>
+                </div>
+                
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-6 card-3d group">
+                    <div class="mb-6 h-12 w-12 rounded-full bg-neon-blue bg-opacity-20 flex items-center justify-center">
+                        <span class="text-neon-blue text-xl font-bold">03</span>
+                    </div>
+                    <h3 class="text-2xl font-orbitron text-neon-blue mb-4">ESCALA MENOR</h3>
+                    <p class="text-gray-400 mb-6">Explore as variações da escala menor e suas aplicações em diferentes estilos musicais.</p>
+                    <button class="btn-fill text-gray-900 font-bold py-2 px-6 rounded-full text-sm">
+                        Saiba Mais
+                    </button>
+                </div>
+                
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-6 card-3d group">
+                    <div class="mb-6 h-12 w-12 rounded-full bg-neon-pink bg-opacity-20 flex items-center justify-center">
+                        <span class="text-neon-pink text-xl font-bold">04</span>
+                    </div>
+                    <h3 class="text-2xl font-orbitron text-neon-pink mb-4">CRIAÇÃO DE FRASES</h3>
+                    <p class="text-gray-400 mb-6">Desenvolva seu vocabulário musical e aprenda a criar frases memoráveis e expressivas.</p>
+                    <button class="btn-fill text-gray-900 font-bold py-2 px-6 rounded-full text-sm">
+                        Saiba Mais
+                    </button>
+                </div>
+                
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-6 card-3d group">
+                    <div class="mb-6 h-12 w-12 rounded-full bg-neon-teal bg-opacity-20 flex items-center justify-center">
+                        <span class="text-neon-teal text-xl font-bold">05</span>
+                    </div>
+                    <h3 class="text-2xl font-orbitron text-neon-teal mb-4">CAGED</h3>
+                    <p class="text-gray-400 mb-6">Sistema revolucionário para visualizar o braço da guitarra e dominar todos os acordes e escalas.</p>
+                    <button class="btn-fill text-gray-900 font-bold py-2 px-6 rounded-full text-sm">
+                        Saiba Mais
+                    </button>
+                </div>
+                
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-6 card-3d group">
+                    <div class="mb-6 h-12 w-12 rounded-full bg-neon-purple bg-opacity-20 flex items-center justify-center">
+                        <span class="text-neon-purple text-xl font-bold">06</span>
+                    </div>
+                    <h3 class="text-2xl font-orbitron text-neon-purple mb-4">BACKINGTRACKS AVANÇADAS</h3>
+                    <p class="text-gray-400 mb-6">Aprenda a criar e utilizar backing tracks profissionais para evoluir sua improvisação.</p>
+                    <button class="btn-fill text-gray-900 font-bold py-2 px-6 rounded-full text-sm">
+                        Saiba Mais
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--PROMOÇÕES-->
+
+<section class="py-20 px-4 bg-gray-900 bg-opacity-70 text-white font-rajdhani text-center">
+    <div class="container mx-auto">
+        <h2 class="text-3xl md:text-5xl font-bold font-orbitron mb-2 neon-text glitch-text" data-text="A HORA É AGORA!">
+            A HORA É AGORA!
+        </h2>
+        <p class="text-xl md:text-2xl font-bold mb-10 text-gray-400">
+            Confira a oferta que vai MUDAR SEU JOGO!
+        </p>
+
+        <div class="bg-gray-800 border-2 border-gray-700 p-8 md:p-12 max-w-2xl mx-auto rounded-lg shadow-2xl">
+            <h3 class="text-3xl md:text-4xl font-bold font-orbitron text-green-400 mb-6">
+                TODO CONTEÚDO AGORA... <span class="text-green-400">✔</span>
+            </h3>
+
+            <ul class="text-left space-y-4 text-xl md:text-2xl text-gray-300 mb-6">
+                <li>• MESTRE DO IMPROVISO (<del class="text-red-500">R$197,00</del>)</li>
+                <li>• GUITARRA NO FUSION (<del class="text-red-500">R$297,00</del>)</li>
+                <li>• IMERSÃO TÉCNICA (<del class="text-red-500">R$397,00</del>)</li>
+            </ul>
+
+            <div class="bg-black py-4 px-6 mb-4 rounded-md">
+                <p class="text-lg md:text-xl text-gray-400">
+                    • Os 3 super Cursos acima estão entrando totalmente FREE para os 50 primeiros alunos, Não perde velhinho e velhinha...se desenvolva como nunca visto antes, de maneira rápida prática e cheia de promção! (estuda MENINO... :)
+                </p>
+            </div>
+            <p class="text-lg md:text-xl text-gray-400 mb-8">
+                • + Os novos cursos que estão por vir
+            </p>
+        </div>
+
+        <div class="mt-12">
+            <h3 class="text-4xl md:text-5xl font-bold font-orbitron neon-text">TUDO ISSO POR:</h3>
+            <h4 class="text-6xl md:text-8xl font-bold font-orbitron text-green-400 mt-4 mb-8 glitch-text" data-text="R$ 44,90">
+                R$ 44,90
+            </h4>
+            <p class="text-3xl font-bold text-yellow-300 animated-gradient">TOTALMENTE GRÁTIS</p>
+        </div>
+
+        <div class="py-4 px-6 max-w-lg mx-auto bg-gradient-to-r from-yellow-500 to-orange-600 rounded-full font-bold uppercase tracking-wide shadow-2xl transform hover:scale-105 transition-transform mt-10">
+            <p class="text-lg md:text-xl text-black">
+                OFERTA ESPECIAL PARA OS
+            </p>
+            <p class="text-4xl md:text-5xl text-black">
+                50 PRIMEIROS ALUNOS
+            </p>
+        </div>
+
+        <p class="text-xl md:text-2xl font-bold mt-8 text-red-500 animate-pulse">
+            VAGAS LIMITADAS!!!
+        </p>
+        <p class="text-lg md:text-xl text-gray-400 mt-4 mb-10">
+            NÃO FIQUE DE FORA, CLIQUE AQUI E SUBA DE NÍVEL
+        </p>
+
+        <a href="#link-para-a-compra" class="inline-block py-4 px-12 bg-neon-purple text-white font-bold text-xl rounded-full
+         uppercase hover:bg-neon-pink transition-colors font-orbitron animated-gradient">
+            COMECE JÁ
+        </a>
+    </div>
+</section>
+
+    
+<!--NOSSOS PLANOS-->
+    <section class="py-20 px-4 bg-black">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-orbitron text-center mb-4 animated-gradient">
+                Nossos <span class="neon-text">Planos</span>
+            </h2>
+            <p class="text-xl text-center text-gray-400 mb-16 max-w-3xl mx-auto">
+                Escolha o plano ideal para o seu nível e leve sua jornada musical para o próximo nível.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-8 card-3d text-center">
+                    <h3 class="text-3xl font-orbitron text-neon-pink mb-4">Plano Básico</h3>
+                    <p class="text-gray-300 mb-4">Para quem está começando a jornada musical.</p>
+                    <p class="text-5xl font-bold font-orbitron animated-gradient-light mb-6">R$ 49/mês</p>
+                    <ul class="text-left text-gray-300 space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-pink mr-3"></i>Acesso aos cursos Essenciais</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-pink mr-3"></i>Grupo de Suporte Básico</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-pink mr-3"></i>Acesso a todos os conteúdos</li>
+                        <li class="flex items-center"><i class="fas fa-times-circle text-gray-500 mr-3"></i>Aulas exclusivas</li>
+                        <li class="flex items-center"><i class="fas fa-times-circle text-gray-500 mr-3"></i>Consultoria Individual</li>
+                    </ul>
+                    <button class="btn-fill text-gray-900 font-bold py-3 px-8 rounded-full text-lg ">
+                        Comprar Agora
+                    </button>
+                </div>
+
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-8 card-3d text-center relative border-4 border-neon-blue">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 bg-neon-blue text-black text-sm font-bold py-1 px-4 rounded-full">Popular</div>
+                    <h3 class="text-3xl font-orbitron text-neon-blue mb-4">Plano Premium</h3>
+                    <p class="text-gray-300 mb-4">Para quem busca evolução rápida e completa.</p>
+                    <p class="text-5xl font-bold font-orbitron animated-gradient-light mb-6">R$ 89/mês</p>
+                    <ul class="text-left text-gray-300 space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-blue mr-3"></i>Acesso a todos os cursos</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-blue mr-3"></i>Grupo de Suporte Premium</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-blue mr-3"></i>Aulas exclusivas mensais</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-blue mr-3"></i>Consultoria Individual</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-blue mr-3"></i>Acesso a Backing Tracks exclusivas</li>
+                    </ul>
+                    <button class="btn-fill text-gray-900 font-bold py-3 px-8 rounded-full text-lg">
+                        Comprar Agora
+                    </button>
+                </div>
+
+                <div class="bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-8 card-3d text-center">
+                    <h3 class="text-3xl font-orbitron text-neon-purple mb-4">Plano Mestre</h3>
+                    <p class="text-gray-300 mb-4">Para quem quer dominar a guitarra por completo.</p>
+                    <p class="text-5xl font-bold font-orbitron animated-gradient-light mb-6">R$ 149/mês</p>
+                    <ul class="text-left text-gray-300 space-y-3 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-purple mr-3"></i>Todos os benefícios do Premium</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-purple mr-3"></i>Mentoria de 1 hora/mês</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-purple mr-3"></i>Análise de performance individual</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-purple mr-3"></i>Acesso antecipado a novos cursos</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle text-neon-purple mr-3"></i>Certificado de Conclusão Avançado</li>
+                    </ul>
+                    <button class="btn-fill text-gray-900 font-bold py-3 px-8 rounded-full text-lg">
+                        Comprar Agora
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+<!--PERGUNTAS FREQUENTES-->
+    
+<section class="py-20 px-4 bg-gray-900 bg-opacity-50">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-orbitron text-center mb-16 animated-gradient">
+                Perguntas <span class="neon-text">Frequentes</span>
+            </h2>
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="bg-gray-800 rounded-lg p-6 accordion-item">
+                    <div class="flex justify-between items-center text-neon-purple font-orbitron text-xl">
+                        <span>O curso é para iniciantes?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300"></i>
+                    </div>
+                    <div class="accordion-content pt-4 text-gray-300">
+                        <p>Sim! Nossa metodologia foi criada para guiar você desde o absoluto zero, com módulos que cobrem desde a postura correta até técnicas avançadas.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 accordion-item">
+                    <div class="flex justify-between items-center text-neon-purple font-orbitron text-xl">
+                        <span>Em quanto tempo terei resultados?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300"></i>
+                    </div>
+                    <div class="accordion-content pt-4 text-gray-300">
+                        <p>Os primeiros resultados são visíveis nas primeiras semanas, mas a evolução contínua depende da sua dedicação. Com 20-30 minutos de estudo diário, você terá um progresso sólido.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 accordion-item">
+                    <div class="flex justify-between items-center text-neon-purple font-orbitron text-xl">
+                        <span>Preciso de algum equipamento especial?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300"></i>
+                    </div>
+                    <div class="accordion-content pt-4 text-gray-300">
+                        <p>Você só precisa de uma guitarra, um computador/celular e vontade de aprender. O uso de amplificador e pedais é opcional para iniciantes.</p>
+                    </div>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-6 accordion-item">
+                    <div class="flex justify-between items-center text-neon-purple font-orbitron text-xl">
+                        <span>O suporte é realmente ilimitado?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300"></i>
+                    </div>
+                    <div class="accordion-content pt-4 text-gray-300">
+                        <p>Sim, todos os nossos alunos têm acesso ao nosso grupo de suporte para tirar dúvidas a qualquer momento. Você não ficará sozinho em sua jornada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 relative">
+        <div class="absolute inset-0 bg-gradient-to-r from-neon-teal/10 to-neon-purple/10 z-0"></div>
+        <div class="container mx-auto text-center relative z-10">
+            
+            <h2 class="text-4xl md:text-5xl font-orbitron mb-8 animated-gradient">
+                Pronto para <span class="neon-text">Transformar</span> sua Música?
+            </h2>
+            <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
+                Junte-se a milhares de guitarristas que já elevaram seu playing com nossos cursos exclusivos
+            </p>
+            <div class="max-w-2xl mx-auto bg-gray-900 bg-opacity-70 backdrop-blur-lg rounded-2xl p-8 card-3d">
+                <h3 class="text-2xl font-orbitron text-neon-teal mb-6">Cadastre-se para Aulas Gratuitas</h3>
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input 
+                        type="email" 
+                        placeholder="Seu melhor email" 
+                        class="flex-grow bg-gray-800 rounded-full px-6 py-3 focus:outline-none focus:ring-2 focus:ring-neon-teal text-white" 
+                        required 
+                    />
+                    <button type="submit" class="btn-fill text-gray-900 font-bold py-3 px-8 rounded-full">
+                        Quero Aprender!
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        
+        <div class="ff">
+            
+            <h2 class="text-4xl md:text-5xl font-orbitron text-center mb-4 text-transparent bg-clip-text bg-gradient-to-r from-gray-50 to-gray-900 hover:from-green-600 hover:to-gray-600">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-900 hover:from-green-600 hover:to-gray-600">Patrick </span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-900 hover:from-green-600 hover:to-gray-600">
+                    Cardoso
+                </span>
+            </h2>
+        </div>
+        <div class="social-links" style="margin-top: 1.5rem;">
+            <a href="https://www.youtube.com/@GuitarraeViolaonapratica/videos" aria-label="YouTube">
+                <i class="fab fa-youtube hover:text-red-600 text-3xl"></i></a>
+
+            <a href="https://www.instagram.com/patrickacardoso/" aria-label="Instagram">
+                <i class="fab fa-instagram hover:text-pink-600 text-3xl"></i></a>
+
+            <a href="https://www.facebook.com/people/Patrick-Cardoso-Guitarra-e-Viol%C3%A3o/61562411200690/#" aria-label="Facebook">
+                <i class="fab fa-facebook-f hover:text-blue-600 text-3xl"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@patrickguitarr?lang=pt-BR" aria-label="tiktok">
+                <i class="fab fa-tiktok hover:text-gray-900 text-3xl"></i></a>
+
+       
+
+            <p style="margin-top: 1rem;">MESTRE DA GUITARRA</p>
+        </div>
+
+         <a href="https://linktr.ee/PatrickACard"class="text-green-500 hover:text-blue-700 underline" >linktr.ee/PatrickACard </a>
+        <br><a href="https://www.threads.com/@patrickacardoso"class="text-green-500 hover:text-blue-700 underline" >threads.com/@patrickacardoso</a>
+       <br>
+
+      <a href="mailto:Patrickarmandocardoso2@gmail.com" class="text-green-500 hover:text-blue-700 underline"> Patrickarmandocardoso2@gmail.com</a></p>
+        <p>&copy; 2025 Patrick Cardoso. Todos os direitos reservados.</p>
+        
+    </footer>
+    
+    <script>
+        // Criação de partículas de fundo
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 10 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+            
+            setTimeout(() => {
+                document.querySelector('.typewriter').style.animation = 'none';
+            }, 3500);
+
+            // Funcionalidade para o FAQ (Perguntas Frequentes)
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const content = item.querySelector('.accordion-content');
+                    const icon = item.querySelector('i');
+                    
+                    content.classList.toggle('active');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
